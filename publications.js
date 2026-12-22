@@ -75,6 +75,9 @@ document.querySelectorAll('.publications').forEach(carousel => {
 
 function setupDescription(paragraph) {
   if (!paragraph) return;
+  const card = paragraph.closest('.publication-card');
+  const stage = card.parentElement;
+  const parts = [...card.querySelectorAll('[data-preview], .paper-metadata, .paper-details')];
   const [summary, abstract] = paragraph.children;
   const toggle = document.createElement('button');
   toggle.type = 'button';
@@ -83,16 +86,24 @@ function setupDescription(paragraph) {
   paragraph.append('\u00a0', toggle);
 
   function render(expanded) {
+    card.classList.toggle('is-expanded', expanded);
     summary.hidden = expanded;
     abstract.hidden = !expanded;
     toggle.setAttribute('aria-expanded', String(expanded));
     toggle.setAttribute('aria-label', expanded ? 'Collapse' : 'Expand');
   }
 
-  let transition;
+  const timing = { duration: 360, easing: 'ease-in-out' };
+  let animations = [];
+  function stopAnimations() {
+    animations.forEach(animation => animation.cancel());
+    animations = [];
+  }
+
   toggle.addEventListener('click', () => {
-    const from = paragraph.offsetHeight;
-    transition?.cancel();
+    const from = stage.getBoundingClientRect();
+    const before = parts.map(part => part.getBoundingClientRect());
+    stopAnimations();
     const expanding = abstract.hidden;
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
     render(expanding);
@@ -101,17 +112,33 @@ function setupDescription(paragraph) {
     }
     if (reducedMotion) return;
 
-    const to = paragraph.offsetHeight;
-    transition = paragraph.animate([
-      { overflow: 'clip', height: from + 'px', opacity: 0.55 },
-      { overflow: 'clip', height: to + 'px', opacity: 1 }
-    ], { duration: 360, easing: 'ease-in-out' });
+    // Move each block from its previous position without stretching text or images.
+    const after = parts.map(part => part.getBoundingClientRect());
+    const to = stage.getBoundingClientRect();
+    // Keep the final row sizes while the card border follows the stage height.
+    const rows = getComputedStyle(card).gridTemplateRows;
+    animations = parts.map((part, i) => {
+      const dy = (before[i].top - from.top) - (after[i].top - to.top);
+      const start = { transform: 'translateY(' + dy + 'px)' };
+      if (part.classList.contains('paper-details')) {
+        start.opacity = 0.35;
+        const inset = Math.max(0, before[i].left - after[i].left);
+        start.clipPath = 'inset(0 0 0 ' + inset + 'px)';
+      }
+      return part.animate([start, { transform: 'none', opacity: 1, clipPath: 'inset(0)' }], timing);
+    });
+    const layout = { gridTemplateRows: rows, alignContent: 'start', overflow: 'clip' };
+    animations.push(card.animate([layout, layout], timing));
+    animations.push(stage.animate([
+      { height: from.height + 'px', overflow: 'clip' },
+      { height: to.height + 'px', overflow: 'clip' }
+    ], timing));
   });
 
   render(false);
   return {
     collapse() {
-      transition?.cancel();
+      stopAnimations();
       render(false);
     }
   };

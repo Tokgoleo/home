@@ -65,72 +65,84 @@
             <article class="publication-card">
               <button type="button" data-preview aria-haspopup="dialog"><img class="publication-image" src="images/preprint-lama.png" alt="Token-Level Advertising: paper figure" loading="lazy"></button>
               <div class="publication-copy">
-                <a href="https://arxiv.org/pdf/2608.27382"><span class="papertitle" id="P1">Token-Level Advertising</span></a><br>
-                <strong>Hanbing Liu</strong>, Bowei Zhang, Changyuan Yu, Yinyu Ye, Qi Qi&#8224;<br>
-                <em>KDD'27</em><br>
-                <em style="color: #777;">Prev. EconML @ NeurIPS'26, Incentive-Based AI Alignment @ EC'26</em><br>
-                <a href="https://arxiv.org/pdf/2608.27382">arXiv</a> / <a href="data/hanbing_ijtcs_token.pdf">Poster</a> / <a href="data/lama_slides%28en%29.pdf">Slides</a> (<a href="data/lama_slides%28en%29.pdf" lang="en" aria-label="Slides in English">EN</a>/<a href="data/lama_slides%28cn%29.pdf" lang="zh" aria-label="Slides in Chinese">CN</a>) / <a href="https://mp.weixin.qq.com/s/0rcRbwicM8Spb_36RIZzsQ">Media Coverage</a> (<a href="https://mp.weixin.qq.com/s/0rcRbwicM8Spb_36RIZzsQ" lang="zh">机器之心</a>)
-                <p class="preprint-question">Where do commercial opportunities arise in the age of generative search?</p>
-                <p class="paper-description">
-                  <span>We propose a token-level auction that integrates advertiser influence into language generation through a latent mixture of advertiser policies.</span><span id="P1-abstract" hidden>
-                    Large language models (LLMs) are transforming how people access information, challenging traditional
-                    advertising mechanisms built around predefined slots. Towards generation-native advertising, we
-                    propose the Latent Advertiser Mixture Auction (LAMA), a token-level advertising mechanism that
-                    embeds advertiser influence directly into autoregressive generation. Advertisers report local
-                    continuation values that induce advertiser-specific next-token policies, from which the platform
-                    decodes through a latent mixture while updating an allocation posterior. We show that LAMA satisfies
-                    Markov DSIC and IR, and achieves near-optimal KL-regularized welfare. We further develop a practical
-                    implementation based on Qwen3-14B, learning local advantages and root values to reconstruct the
-                    required reports online. Proof-of-concept experiments on real-world commercial-search query splits
-                    show that LAMA improves platform welfare and revenue while maintaining user-facing response quality,
-                    providing initial evidence for the feasibility of LLM-native advertising.</span></p>
+                <div class="paper-metadata">
+                  <a href="https://arxiv.org/pdf/2608.27382"><span class="papertitle" id="P1">Token-Level Advertising</span></a><br>
+                  <strong>Hanbing Liu</strong>, Bowei Zhang, Changyuan Yu, Yinyu Ye, Qi Qi&#8224;<br>
+                  <em>KDD'27</em><br>
+                  <em style="color: #777;">Prev. EconML @ NeurIPS'26, Incentive-Based AI Alignment @ EC'26</em><br>
+                  <a href="https://arxiv.org/pdf/2608.27382">arXiv</a> / <a href="data/hanbing_ijtcs_token.pdf">Poster</a> / <a href="data/lama_slides%28en%29.pdf">Slides</a> (<a href="data/lama_slides%28en%29.pdf" lang="en" aria-label="Slides in English">EN</a>/<a href="data/lama_slides%28cn%29.pdf" lang="zh" aria-label="Slides in Chinese">CN</a>) / <a href="https://mp.weixin.qq.com/s/0rcRbwicM8Spb_36RIZzsQ">Media Coverage</a> (<a href="https://mp.weixin.qq.com/s/0rcRbwicM8Spb_36RIZzsQ" lang="zh">机器之心</a>)
+                </div>
+                <div class="paper-details">
+                  <p class="preprint-question">Where do commercial opportunities arise in the age of generative search?</p>
+                  <p class="paper-description">
+                    <span>We propose a token-level auction that integrates advertiser influence into language generation through a latent mixture of advertiser policies.</span><span id="P1-abstract" hidden>
+                      Large language models (LLMs) are transforming how people access information, challenging traditional
+                      advertising mechanisms built around predefined slots. Towards generation-native advertising, we
+                      propose the Latent Advertiser Mixture Auction (LAMA), a token-level advertising mechanism that
+                      embeds advertiser influence directly into autoregressive generation. Advertisers report local
+                      continuation values that induce advertiser-specific next-token policies, from which the platform
+                      decodes through a latent mixture while updating an allocation posterior. We show that LAMA satisfies
+                      Markov DSIC and IR, and achieves near-optimal KL-regularized welfare. We further develop a practical
+                      implementation based on Qwen3-14B, learning local advantages and root values to reconstruct the
+                      required reports online. Proof-of-concept experiments on real-world commercial-search query splits
+                      show that LAMA improves platform welfare and revenue while maintaining user-facing response quality,
+                      providing initial evidence for the feasibility of LLM-native advertising.</span></p>
+                </div>
               </div>
             </article>
             <article class="publication-card">
               <button type="button" data-preview aria-haspopup="dialog"><img class="publication-image" src="images/preprint-contest.png" alt="When Everyone Can Submit: Designing Contests with Transparent Pre-Selection: paper figure" loading="lazy"></button>
               <div class="publication-copy">
-                <span id="W1"></span><a href="https://arxiv.org/pdf/2602.11914"><span class="papertitle" id="P2">When Everyone Can Submit:<br> Designing Contests with Transparent Pre-Selection</span></a><br>
-                <strong>Hanbing Liu</strong>, Ningyuan Li, Weian Li, Qi Qi&#8224;, Changyuan Yu<br>
-                <em>NeurIPS'26</em><br>
-                <a href="https://arxiv.org/pdf/2602.11914">arXiv</a>
-                <p class="preprint-question">How should crowdsourcing platforms respond to a surge in AI-generated submissions?</p>
-                <p class="paper-description">
-                  <span>We study contests with transparent pre-selection, characterizing equilibrium effort and optimal prize allocation when a cut-off score is disclosed.</span><span id="P2-abstract" hidden>
-                    Shortlisting is a common and effective method for pre-selecting participants in competitive
-                    settings. To ensure fairness, a cut-off score is typically announced, allowing only contestants who
-                    exceed it to enter the contest, while others are eliminated. In this paper, we study rank-order
-                    contests with shortlisting and cut-off score disclosure. We fully characterize the equilibrium
-                    behavior of shortlisted contestants for any given prize structure and shortlist size. We examine two
-                    objective functions: the highest individual performance and total performance. Under linear
-                    performance costs, for both objectives, the optimal contest is in a winner-take-all format. For the
-                    highest individual performance, the optimal shortlist size is exactly two contestants, but, in
-                    contrast, for total performance, the shortlist size does not affect the outcome, i.e., any size
-                    yields the same total performance. Furthermore, we compare the highest individual performance
-                    achieved with and without shortlisting, and show that the former is 4/3 of the latter.</span></p>
+                <div class="paper-metadata">
+                  <span id="W1"></span><a href="https://arxiv.org/pdf/2602.11914"><span class="papertitle" id="P2">When Everyone Can Submit:<br> Designing Contests with Transparent Pre-Selection</span></a><br>
+                  <strong>Hanbing Liu</strong>, Ningyuan Li, Weian Li, Qi Qi&#8224;, Changyuan Yu<br>
+                  <em>NeurIPS'26</em><br>
+                  <a href="https://arxiv.org/pdf/2602.11914">arXiv</a>
+                </div>
+                <div class="paper-details">
+                  <p class="preprint-question">How should crowdsourcing platforms respond to a surge in AI-generated submissions?</p>
+                  <p class="paper-description">
+                    <span>We study contests with transparent pre-selection, characterizing equilibrium effort and optimal prize allocation when a cut-off score is disclosed.</span><span id="P2-abstract" hidden>
+                      Shortlisting is a common and effective method for pre-selecting participants in competitive
+                      settings. To ensure fairness, a cut-off score is typically announced, allowing only contestants who
+                      exceed it to enter the contest, while others are eliminated. In this paper, we study rank-order
+                      contests with shortlisting and cut-off score disclosure. We fully characterize the equilibrium
+                      behavior of shortlisted contestants for any given prize structure and shortlist size. We examine two
+                      objective functions: the highest individual performance and total performance. Under linear
+                      performance costs, for both objectives, the optimal contest is in a winner-take-all format. For the
+                      highest individual performance, the optimal shortlist size is exactly two contestants, but, in
+                      contrast, for total performance, the shortlist size does not affect the outcome, i.e., any size
+                      yields the same total performance. Furthermore, we compare the highest individual performance
+                      achieved with and without shortlisting, and show that the former is 4/3 of the latter.</span></p>
+                </div>
               </div>
             </article>
             <article class="publication-card">
               <button type="button" data-preview aria-haspopup="dialog"><img class="publication-image" src="images/preprint-budget.png" alt="Towards Budget-Aware Agentic AI: Intention-Based Planning for Costly Tool Use: paper figure" loading="lazy"></button>
               <div class="publication-copy">
-                <a href="https://arxiv.org/pdf/2602.11541"><span class="papertitle" id="P3">Towards Budget-Aware Agentic AI:<br> Intention-Based Planning for Costly Tool Use</span></a><br>
-                <strong>Hanbing Liu</strong>, Chunhao Tian, Nan An, Ziyuan Wang, Pinyan Lu, Changyuan Yu, Qi Qi&#8224;<br>
-                <em>AAAI'27</em><br>
-                <em style="color: #777;">Prev. EconML @ NeurIPS'26</em><br>
-                <a href="https://arxiv.org/pdf/2602.11541">arXiv</a>
-                <p class="preprint-question">Can we trust autonomous agents when money is at stake?</p>
-                <p class="paper-description">
-                  <span>We develop intention-based planning for tool-using agents to improve task success while respecting a hard monetary budget.</span><span id="P3-abstract" hidden>
-                    We study budget-constrained tool-augmented agents, where a large language model must solve
-                    multi-step tasks by invoking external tools under a strict monetary budget. We formalize this
-                    setting as sequential decision making with priced and stochastic tool executions, making direct
-                    planning intractable due to massive state-action spaces, high variance of outcomes and prohibitive
-                    exploration cost. To address these challenges, we propose INTENT, an inference-time planning
-                    framework that leverages an intention-aware hierarchical world model to anticipate future tool
-                    usage, risk-calibrated cost, and guide decisions online. Across cost-augmented StableToolBench,
-                    INTENT strictly enforces hard budget feasibility while substantially improving task success over
-                    baselines, and remains robust under dynamic market shifts such as tool price changes and varying
-                    budgets. We will release our code and datasets to facilitate future research on budget-aware agentic
-                    AI.</span></p>
+                <div class="paper-metadata">
+                  <a href="https://arxiv.org/pdf/2602.11541"><span class="papertitle" id="P3">Towards Budget-Aware Agentic AI:<br> Intention-Based Planning for Costly Tool Use</span></a><br>
+                  <strong>Hanbing Liu</strong>, Chunhao Tian, Nan An, Ziyuan Wang, Pinyan Lu, Changyuan Yu, Qi Qi&#8224;<br>
+                  <em>AAAI'27</em><br>
+                  <em style="color: #777;">Prev. EconML @ NeurIPS'26</em><br>
+                  <a href="https://arxiv.org/pdf/2602.11541">arXiv</a>
+                </div>
+                <div class="paper-details">
+                  <p class="preprint-question">Can we trust autonomous agents when money is at stake?</p>
+                  <p class="paper-description">
+                    <span>We develop intention-based planning for tool-using agents to improve task success while respecting a hard monetary budget.</span><span id="P3-abstract" hidden>
+                      We study budget-constrained tool-augmented agents, where a large language model must solve
+                      multi-step tasks by invoking external tools under a strict monetary budget. We formalize this
+                      setting as sequential decision making with priced and stochastic tool executions, making direct
+                      planning intractable due to massive state-action spaces, high variance of outcomes and prohibitive
+                      exploration cost. To address these challenges, we propose INTENT, an inference-time planning
+                      framework that leverages an intention-aware hierarchical world model to anticipate future tool
+                      usage, risk-calibrated cost, and guide decisions online. Across cost-augmented StableToolBench,
+                      INTENT strictly enforces hard budget feasibility while substantially improving task success over
+                      baselines, and remains robust under dynamic market shifts such as tool price changes and varying
+                      budgets. We will release our code and datasets to facilitate future research on budget-aware agentic
+                      AI.</span></p>
+                </div>
               </div>
             </article>
           </div>
@@ -144,160 +156,180 @@
             <article class="publication-card">
               <button type="button" data-preview aria-haspopup="dialog"><img class="publication-image" src="images/ec-shortlist.png" alt="shortlist" loading="lazy"></button>
               <div class="publication-copy">
-                <a href="https://arxiv.org/abs/2502.09014">
-                <span class="papertitle" id="C1">Less is More: Optimal Contest Design with a Shortlist</span>
-              </a>
-              <br>
-              <strong>Hanbing Liu</strong>, Ningyuan Li, Weian Li, Qi Qi&#8224;, Changyuan Yu
-              <br>
-              <em>WINE'25</em>
-              <br>
-              <a href="https://arxiv.org/abs/2502.09014">arXiv</a> / <a href="data/poster_shortlist.pdf">Poster</a> / <a href="data/shortlist_wine.pdf">Slides</a>
-              <p class="paper-description">
-                <span>The optimal contest design for total effort objective is always to admit <em>kn</em> contestants (<em>k &leq; 31.62%</em>), and to award prize equally among the top <em>kn-1</em> contestants.</span><span id="C1-abstract" hidden>
-                  This paper examines the optimal design of contests with <em>n</em> contestants, where the designer
-                  determines both the number of admitted contestants in a shortlist and the prize structure under a
-                  fixed budget. For the maximum individual effort objective, the optimal contest is remarkably
-                  simple—a two-contestant winner-take-all contest, where only two contestants are shortlisted, and a
-                  single prize is awarded. For the total effort objective, the optimal contest admits <em>m</em> =
-                  <em>kn</em> contestants and distributes the budget equally among the top <em>m</em> − 1 contestants.
-                  We also present a general algorithm to determine the optimal <em>k</em> for any ability distribution
-                  (e.g., <em>k</em> = 0.09 for exponential distribution and <em>k</em> = 0.15 for the uniform
-                  distribution), which has practical applications. Additionally, we establish a tight upper bound of
-                  <em>k</em> = 0.3162 for any distribution. Finally, we compare total effort across different contest
-                  configurations: the optimal contest without a shortlist achieves Θ(1), a two-contestant
-                  winner-take-all contest yields Θ(log <em>n</em>), and the optimal contest with a shortlist reaches
-                  Θ(<em>n</em>). This demonstrates the significant advantage of incorporating a shortlist.</span></p>
+                <div class="paper-metadata">
+                    <a href="https://arxiv.org/abs/2502.09014">
+                    <span class="papertitle" id="C1">Less is More: Optimal Contest Design with a Shortlist</span>
+                  </a>
+                  <br>
+                  <strong>Hanbing Liu</strong>, Ningyuan Li, Weian Li, Qi Qi&#8224;, Changyuan Yu
+                  <br>
+                  <em>WINE'25</em>
+                  <br>
+                  <a href="https://arxiv.org/abs/2502.09014">arXiv</a> / <a href="data/poster_shortlist.pdf">Poster</a> / <a href="data/shortlist_wine.pdf">Slides</a>
+                </div>
+                <div class="paper-details">
+                  <p class="paper-description">
+                    <span>The optimal contest design for total effort objective is always to admit <em>kn</em> contestants (<em>k &leq; 31.62%</em>), and to award prize equally among the top <em>kn-1</em> contestants.</span><span id="C1-abstract" hidden>
+                      This paper examines the optimal design of contests with <em>n</em> contestants, where the designer
+                      determines both the number of admitted contestants in a shortlist and the prize structure under a
+                      fixed budget. For the maximum individual effort objective, the optimal contest is remarkably
+                      simple—a two-contestant winner-take-all contest, where only two contestants are shortlisted, and a
+                      single prize is awarded. For the total effort objective, the optimal contest admits <em>m</em> =
+                      <em>kn</em> contestants and distributes the budget equally among the top <em>m</em> − 1 contestants.
+                      We also present a general algorithm to determine the optimal <em>k</em> for any ability distribution
+                      (e.g., <em>k</em> = 0.09 for exponential distribution and <em>k</em> = 0.15 for the uniform
+                      distribution), which has practical applications. Additionally, we establish a tight upper bound of
+                      <em>k</em> = 0.3162 for any distribution. Finally, we compare total effort across different contest
+                      configurations: the optimal contest without a shortlist achieves Θ(1), a two-contestant
+                      winner-take-all contest yields Θ(log <em>n</em>), and the optimal contest with a shortlist reaches
+                      Θ(<em>n</em>). This demonstrates the significant advantage of incorporating a shortlist.</span></p>
+                </div>
               </div>
             </article>
             <article class="publication-card">
               <button type="button" data-preview aria-haspopup="dialog"><img class="publication-image" src="images/acl-lever.png" alt="LeVer smart contract synthesis and verification framework" loading="lazy"></button>
               <div class="publication-copy">
-                <a href="https://aclanthology.org/2026.acl-long.1836.pdf">
-                  <span class="papertitle" id="C5">Towards Trustworthy Smart Contract Synthesis:<br> A Multi-Agent Framework with Lean-Based Verification</span>
-                </a>
-                <br>
-                Bowei Zhang*, <strong>Hanbing Liu*</strong>, Qixin Tian, Siyu Chen, Ziyuan Wang, Qi Qi&#8224;
-                <br>
-                <em>ACL'26</em>
-                <br>
-                <a href="https://aclanthology.org/2026.acl-long.1836/">ACL Anthology</a> /
-                <a href="data/lever-poster.png">Poster</a> / <a href="https://github.com/gl-bowei/LeVer">Github</a>
-                <p class="paper-description">
-                  <span>A multi-agent framework combining smart contract synthesis with Lean-based verification and adversarial testing in an iterative generate, verify, attack, and repair loop.</span><span id="C5-abstract" hidden>
-                    Smart Contracts are the foundation of Decentralized Finance (DeFi), executing financial logic
-                    without trusted intermediaries. Recent advances in large language models (LLMs) have substantially
-                    lowered the barrier to smart contract development by enabling code generation from natural language.
-                    However, because smart contracts are immutable and directly manage financial assets, this
-                    accessibility introduces a critical trust gap: generated contracts are easy to produce but hard to
-                    trust. To bridge this gap, we present LeVer, the first trustworthy smart contract synthesis
-                    framework that integrates LLM-based generation with Lean-based auto-formalization and Verification.
-                    LeVer employs a closed-loop multi-agent architecture to iteratively generate, verify, attack, and
-                    repair contracts, providing both formal guarantees and empirical robustness.</span></p>
+                <div class="paper-metadata">
+                  <a href="https://aclanthology.org/2026.acl-long.1836.pdf">
+                    <span class="papertitle" id="C5">Towards Trustworthy Smart Contract Synthesis:<br> A Multi-Agent Framework with Lean-Based Verification</span>
+                  </a>
+                  <br>
+                  Bowei Zhang*, <strong>Hanbing Liu*</strong>, Qixin Tian, Siyu Chen, Ziyuan Wang, Qi Qi&#8224;
+                  <br>
+                  <em>ACL'26</em>
+                  <br>
+                  <a href="https://aclanthology.org/2026.acl-long.1836/">ACL Anthology</a> /
+                  <a href="data/lever-poster.png">Poster</a> / <a href="https://github.com/gl-bowei/LeVer">Github</a>
+                </div>
+                <div class="paper-details">
+                  <p class="paper-description">
+                    <span>A multi-agent framework combining smart contract synthesis with Lean-based verification and adversarial testing in an iterative generate, verify, attack, and repair loop.</span><span id="C5-abstract" hidden>
+                      Smart Contracts are the foundation of Decentralized Finance (DeFi), executing financial logic
+                      without trusted intermediaries. Recent advances in large language models (LLMs) have substantially
+                      lowered the barrier to smart contract development by enabling code generation from natural language.
+                      However, because smart contracts are immutable and directly manage financial assets, this
+                      accessibility introduces a critical trust gap: generated contracts are easy to produce but hard to
+                      trust. To bridge this gap, we present LeVer, the first trustworthy smart contract synthesis
+                      framework that integrates LLM-based generation with Lean-based auto-formalization and Verification.
+                      LeVer employs a closed-loop multi-agent architecture to iteratively generate, verify, attack, and
+                      repair contracts, providing both formal guarantees and empirical robustness.</span></p>
+                </div>
               </div>
             </article>
             <article class="publication-card">
               <button type="button" data-preview aria-haspopup="dialog"><img class="publication-image" src="images/acl-text2sql.png" alt="dpo-text2sql" loading="lazy"></button>
               <div class="publication-copy">
-                <a href="https://arxiv.org/abs/2502.11656">
-                <span class="papertitle" id="C2">Uncovering the Impact of Chain-of-Thought Reasoning for Direct Preference Optimization: Lessons from Text-to-SQL</span>
-              </a>
-              <br>
-              <strong>Hanbing Liu*</strong>, Haoyang Li*, Xiaokang Zhang, Ruotong Chen, Haiyong Xu, Tian Tian, Qi Qi, Jing Zhang&#8224;
-              <br>
-              <em>ACL'25</em>
-              <br>
-              <a href="https://arxiv.org/abs/2502.11656">arXiv</a>
-              /
-              <a href="data/poster_dposql.pdf">Poster</a>
-              /
-              <a href="data/dpo_text2sql_acl.pdf">Slides</a>
-              /
-              <a href="https://github.com/RUCKBReasoning/DPO_Text2SQL">Github</a>
-              <p class="paper-description">
-                <span>Introducing direct preference optimization (DPO) into Text-to-SQL training pipeline, and identifing the crutial role of chain-of-thought in DPO for complex reasoning tasks.</span><span id="C2-abstract" hidden>
-                  Direct Preference Optimization (DPO) has proven effective in complex reasoning tasks like math word
-                  problems and code generation. However, when applied to Text-to-SQL datasets, it often fails to
-                  improve performance and can even degrade it. Our investigation reveals the root cause: unlike math
-                  and code tasks, which naturally integrate Chain-of-Thought (CoT) reasoning with DPO, Text-to-SQL
-                  datasets typically include only final answers (gold SQL queries) without detailed CoT solutions. By
-                  augmenting Text-to-SQL datasets with synthetic CoT solutions, we achieve, for the first time,
-                  consistent and significant performance improvements using DPO. Our analysis shows that CoT reasoning
-                  is crucial for unlocking DPO's potential, as it mitigates reward hacking, strengthens discriminative
-                  capabilities, and improves scalability. These findings offer valuable insights for building more
-                  robust Text-to-SQL models.</span></p>
+                <div class="paper-metadata">
+                    <a href="https://arxiv.org/abs/2502.11656">
+                    <span class="papertitle" id="C2">Uncovering the Impact of Chain-of-Thought Reasoning for Direct Preference Optimization: Lessons from Text-to-SQL</span>
+                  </a>
+                  <br>
+                  <strong>Hanbing Liu*</strong>, Haoyang Li*, Xiaokang Zhang, Ruotong Chen, Haiyong Xu, Tian Tian, Qi Qi, Jing Zhang&#8224;
+                  <br>
+                  <em>ACL'25</em>
+                  <br>
+                  <a href="https://arxiv.org/abs/2502.11656">arXiv</a>
+                  /
+                  <a href="data/poster_dposql.pdf">Poster</a>
+                  /
+                  <a href="data/dpo_text2sql_acl.pdf">Slides</a>
+                  /
+                  <a href="https://github.com/RUCKBReasoning/DPO_Text2SQL">Github</a>
+                </div>
+                <div class="paper-details">
+                  <p class="paper-description">
+                    <span>Introducing direct preference optimization (DPO) into Text-to-SQL training pipeline, and identifing the crutial role of chain-of-thought in DPO for complex reasoning tasks.</span><span id="C2-abstract" hidden>
+                      Direct Preference Optimization (DPO) has proven effective in complex reasoning tasks like math word
+                      problems and code generation. However, when applied to Text-to-SQL datasets, it often fails to
+                      improve performance and can even degrade it. Our investigation reveals the root cause: unlike math
+                      and code tasks, which naturally integrate Chain-of-Thought (CoT) reasoning with DPO, Text-to-SQL
+                      datasets typically include only final answers (gold SQL queries) without detailed CoT solutions. By
+                      augmenting Text-to-SQL datasets with synthetic CoT solutions, we achieve, for the first time,
+                      consistent and significant performance improvements using DPO. Our analysis shows that CoT reasoning
+                      is crucial for unlocking DPO's potential, as it mitigates reward hacking, strengthens discriminative
+                      capabilities, and improves scalability. These findings offer valuable insights for building more
+                      robust Text-to-SQL models.</span></p>
+                </div>
               </div>
             </article>
             <article class="publication-card">
               <button type="button" data-preview aria-haspopup="dialog"><img class="publication-image" src="images/sigmod-text2sql.png" alt="CodeS" loading="lazy"></button>
               <div class="publication-copy">
-                <a href="https://arxiv.org/abs/2402.16347">
-                <span class="papertitle" id="C3">CodeS: Towards Building Open-source Language Models for Text-to-SQL</span>
-              </a>
-              <br>
-              Haoyang Li, Jing Zhang&#8224;, <strong>Hanbing Liu</strong>, Ju Fan, Xiaokang Zhang, Jun Zhu, Renjie Wei, Hongyan Pan, Cuiping Li, Hong Chen
-              <br>
-              <em>SIGMOD'24</em>
-              <br>
-              <span class="publication-distinction">🏆 Most Influential Papers in SIGMOD'24 (1/213) <a href="https://resources.paperdigest.org/2025/09/most-influential-sigmod-papers-2025-09-version/">[Paper Digest]</a></span>
-              <br>
-              <a href="https://arxiv.org/abs/2402.16347">arXiv</a>
-              /
-              <a href="https://github.com/RUCKBReasoning/codes">Github</a>
-              /
-              <a href="https://huggingface.co/seeklhy/codes-7b">Hugging Face</a>
-              <p class="paper-description">
-                <span>The first open-source Text-to-SQL large language model and automatic domain adaptation pipeline, achieving SOTA performance.</span><span id="C3-abstract" hidden>
-                  Language models have shown promising performance on the task of translating natural language
-                  questions into SQL queries (Text-to-SQL). However, most of the state-of-the-art (SOTA) approaches
-                  rely on powerful yet closed-source large language models (LLMs), such as ChatGPT and GPT-4, which
-                  may have the limitations of unclear model architectures, data privacy risks, and expensive inference
-                  overheads. To address the limitations, we introduce CodeS, a series of pre-trained language models
-                  with parameters ranging from 1B to 15B, specifically designed for the text-to-SQL task. CodeS is a
-                  fully open-source language model, which achieves superior accuracy with much smaller parameter
-                  sizes. This paper studies the research challenges in building CodeS. To enhance the SQL generation
-                  abilities of CodeS, we adopt an incremental pre-training approach using a specifically curated
-                  SQL-centric corpus. Based on this, we address the challenges of schema linking and rapid domain
-                  adaptation through strategic prompt construction and a bi-directional data augmentation technique.
-                  We conduct comprehensive evaluations on multiple datasets, including the widely used Spider
-                  benchmark, the newly released BIRD benchmark, robustness-diagnostic benchmarks such as Spider-DK,
-                  Spider-Syn, Spider-Realistic, and Dr.Spider, as well as two real-world datasets created for
-                  financial and academic applications. The experimental results show that our CodeS achieves new SOTA
-                  accuracy and robustness on nearly all challenging text-to-SQL benchmarks.</span></p>
+                <div class="paper-metadata">
+                    <a href="https://arxiv.org/abs/2402.16347">
+                    <span class="papertitle" id="C3">CodeS: Towards Building Open-source Language Models for Text-to-SQL</span>
+                  </a>
+                  <br>
+                  Haoyang Li, Jing Zhang&#8224;, <strong>Hanbing Liu</strong>, Ju Fan, Xiaokang Zhang, Jun Zhu, Renjie Wei, Hongyan Pan, Cuiping Li, Hong Chen
+                  <br>
+                  <em>SIGMOD'24</em>
+                  <br>
+                  <span class="publication-distinction">🏆 Most Influential Papers in SIGMOD'24 (1/213) <a href="https://resources.paperdigest.org/2025/09/most-influential-sigmod-papers-2025-09-version/">[Paper Digest]</a></span>
+                  <br>
+                  <a href="https://arxiv.org/abs/2402.16347">arXiv</a>
+                  /
+                  <a href="https://github.com/RUCKBReasoning/codes">Github</a>
+                  /
+                  <a href="https://huggingface.co/seeklhy/codes-7b">Hugging Face</a>
+                </div>
+                <div class="paper-details">
+                  <p class="paper-description">
+                    <span>The first open-source Text-to-SQL large language model and automatic domain adaptation pipeline, achieving SOTA performance.</span><span id="C3-abstract" hidden>
+                      Language models have shown promising performance on the task of translating natural language
+                      questions into SQL queries (Text-to-SQL). However, most of the state-of-the-art (SOTA) approaches
+                      rely on powerful yet closed-source large language models (LLMs), such as ChatGPT and GPT-4, which
+                      may have the limitations of unclear model architectures, data privacy risks, and expensive inference
+                      overheads. To address the limitations, we introduce CodeS, a series of pre-trained language models
+                      with parameters ranging from 1B to 15B, specifically designed for the text-to-SQL task. CodeS is a
+                      fully open-source language model, which achieves superior accuracy with much smaller parameter
+                      sizes. This paper studies the research challenges in building CodeS. To enhance the SQL generation
+                      abilities of CodeS, we adopt an incremental pre-training approach using a specifically curated
+                      SQL-centric corpus. Based on this, we address the challenges of schema linking and rapid domain
+                      adaptation through strategic prompt construction and a bi-directional data augmentation technique.
+                      We conduct comprehensive evaluations on multiple datasets, including the widely used Spider
+                      benchmark, the newly released BIRD benchmark, robustness-diagnostic benchmarks such as Spider-DK,
+                      Spider-Syn, Spider-Realistic, and Dr.Spider, as well as two real-world datasets created for
+                      financial and academic applications. The experimental results show that our CodeS achieves new SOTA
+                      accuracy and robustness on nearly all challenging text-to-SQL benchmarks.</span></p>
+                </div>
               </div>
             </article>
             <article class="publication-card">
               <button type="button" data-preview aria-haspopup="dialog"><img class="publication-image" src="images/sigmod-chatpipe.png" alt="ChatPipe" loading="lazy"></button>
               <div class="publication-copy">
-                <a href="https://arxiv.org/pdf/2304.03540">
-                <span class="papertitle" id="C4">ChatPipe: Orchestrating Data Preparation Program by
-                  Optimizing Human-ChatGPT Interactions</span>
-              </a>
-              <br>
-              Sibei Chen, <strong>Hanbing Liu</strong>, Weiting Jin, Xiangyu Sun, Xiaoyao Feng, Ju Fan&#8224;, Xiaoyong Du, Nan Tang
-              <br>
-              <em>SIGMOD'24</em> (Demo)
-              <br>
-              <a href="https://arxiv.org/pdf/2304.03540">arXiv</a>
-              /
-              <a href="https://www.youtube.com/watch?v=bHwEXaA9y6Y">Youtube</a>
-              <p class="paper-description">
-                <span>A semi-automatic machine learning programming workflow powered by reinforcement learning and ChatGPT.</span><span id="C4-abstract" hidden>
-                  Orchestrating a high-quality data preparation program is essential for successful machine learning
-                  (ML), but it is known to be time and effort consuming. Despite the impressive capabilities of large
-                  language models like ChatGPT in generating programs by interacting with users through natural
-                  language prompts, there are still limitations. Specifically, a user must provide specific prompts to
-                  iteratively guide ChatGPT in improving data preparation programs, which requires a certain level of
-                  expertise in programming, the dataset used and the ML task. Moreover, once a program has been
-                  generated, it is non-trivial to revisit a previous version or make changes to the program without
-                  starting the process over again. In this paper, we present ChatPipe, a novel system designed to
-                  facilitate seamless interaction between users and ChatGPT. ChatPipe provides users with effective
-                  recommendation on next data preparation operations, and guides ChatGPT to generate program for the
-                  operations. Also, ChatPipe enables users to easily roll back to previous versions of the program,
-                  which facilitates more efficient experimentation and testing. We have developed a web application
-                  for ChatPipe and prepared several real-world ML tasks from Kaggle. These tasks can showcase the
-                  capabilities of ChatPipe and enable VLDB attendees to easily experiment with our novel features to
-                  rapidly orchestrate a high-quality data preparation program.</span></p>
+                <div class="paper-metadata">
+                    <a href="https://arxiv.org/pdf/2304.03540">
+                    <span class="papertitle" id="C4">ChatPipe: Orchestrating Data Preparation Program by
+                      Optimizing Human-ChatGPT Interactions</span>
+                  </a>
+                  <br>
+                  Sibei Chen, <strong>Hanbing Liu</strong>, Weiting Jin, Xiangyu Sun, Xiaoyao Feng, Ju Fan&#8224;, Xiaoyong Du, Nan Tang
+                  <br>
+                  <em>SIGMOD'24</em> (Demo)
+                  <br>
+                  <a href="https://arxiv.org/pdf/2304.03540">arXiv</a>
+                  /
+                  <a href="https://www.youtube.com/watch?v=bHwEXaA9y6Y">Youtube</a>
+                </div>
+                <div class="paper-details">
+                  <p class="paper-description">
+                    <span>A semi-automatic machine learning programming workflow powered by reinforcement learning and ChatGPT.</span><span id="C4-abstract" hidden>
+                      Orchestrating a high-quality data preparation program is essential for successful machine learning
+                      (ML), but it is known to be time and effort consuming. Despite the impressive capabilities of large
+                      language models like ChatGPT in generating programs by interacting with users through natural
+                      language prompts, there are still limitations. Specifically, a user must provide specific prompts to
+                      iteratively guide ChatGPT in improving data preparation programs, which requires a certain level of
+                      expertise in programming, the dataset used and the ML task. Moreover, once a program has been
+                      generated, it is non-trivial to revisit a previous version or make changes to the program without
+                      starting the process over again. In this paper, we present ChatPipe, a novel system designed to
+                      facilitate seamless interaction between users and ChatGPT. ChatPipe provides users with effective
+                      recommendation on next data preparation operations, and guides ChatGPT to generate program for the
+                      operations. Also, ChatPipe enables users to easily roll back to previous versions of the program,
+                      which facilitates more efficient experimentation and testing. We have developed a web application
+                      for ChatPipe and prepared several real-world ML tasks from Kaggle. These tasks can showcase the
+                      capabilities of ChatPipe and enable VLDB attendees to easily experiment with our novel features to
+                      rapidly orchestrate a high-quality data preparation program.</span></p>
+                </div>
               </div>
             </article>
           </div>

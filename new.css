@@ -154,7 +154,9 @@ h2 {
 }
 
 .is-enhanced .publication-stage {
+  box-sizing: border-box;
   display: grid;
+  grid-template-rows: minmax(0, 1fr);
   grid-template-columns: minmax(0, 1fr);
   align-items: stretch;
   isolation: isolate;
@@ -461,4 +463,23 @@ html:has(.image-preview[open]) { overflow: hidden; }
   font-size: 12px;
   line-height: 1.3;
   pointer-events: none;
+}
+
+@media (orientation: landscape), (width > 600px) {
+  .publication-card.is-expanded {
+    row-gap: 12px;
+    align-content: start;
+  }
+
+  .is-expanded .publication-copy {
+    display: contents;
+  }
+
+  .is-expanded .paper-details {
+    grid-column: 1 / -1;
+  }
+
+  .is-expanded .paper-details > p:first-child {
+    margin-top: 0;
+  }
 }
