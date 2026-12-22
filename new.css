@@ -485,7 +485,21 @@ html:has(.image-preview[open]) { overflow: hidden; }
 }
 
 #memories { padding: 16px; }
-#memories-photos { margin-top: 16px; }
+#memories-photos {
+  display: grid;
+  grid-template-rows: 1fr;
+}
+#memories-photos[inert] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+}
+.memories-grid {
+  min-height: 0;
+  overflow: clip;
+  overflow-clip-margin: 4px;
+}
+.memories-row:first-child { margin-top: 16px; }
 .memories-header { display: flex; align-items: center; gap: 4px; }
 .memories-toggle:not([hidden]) {
   display: grid;
@@ -503,7 +517,10 @@ html:has(.image-preview[open]) { overflow: hidden; }
 .memories-toggle:hover { background: #1772d014; }
 .memories-toggle[aria-expanded="false"] svg { transform: rotate(180deg); }
 @media (prefers-reduced-motion: no-preference) {
-  .memories-toggle svg { transition: transform 200ms ease; }
+  #memories-photos {
+    transition: grid-template-rows 360ms ease-in-out, opacity 360ms ease-in-out, visibility 360ms;
+  }
+  .memories-toggle svg { transition: transform 360ms ease-in-out; }
 }
 
 .memories-row {
