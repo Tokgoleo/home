@@ -485,7 +485,26 @@ html:has(.image-preview[open]) { overflow: hidden; }
 }
 
 #memories { padding: 16px; }
-#memories h2 { margin-bottom: 16px; }
+#memories-photos { margin-top: 16px; }
+.memories-header { display: flex; align-items: center; gap: 4px; }
+.memories-toggle:not([hidden]) {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  transform: translateY(2px);
+  padding: 0;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: #1772d0;
+  cursor: pointer;
+}
+.memories-toggle:hover { background: #1772d014; }
+.memories-toggle[aria-expanded="false"] svg { transform: rotate(180deg); }
+@media (prefers-reduced-motion: no-preference) {
+  .memories-toggle svg { transition: transform 200ms ease; }
+}
 
 .memories-row {
   display: flex;

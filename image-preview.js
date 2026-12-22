@@ -55,3 +55,13 @@
 
   preview.addEventListener('close', () => image.removeAttribute('src'));
 })();
+
+const memoriesToggle = document.querySelector('.memories-toggle');
+const memoriesPhotos = document.getElementById('memories-photos');
+memoriesToggle.hidden = false;
+memoriesToggle.addEventListener('click', () => {
+  memoriesPhotos.hidden = !memoriesPhotos.hidden;
+  memoriesToggle.setAttribute('aria-expanded', String(!memoriesPhotos.hidden));
+  memoriesToggle.title = memoriesPhotos.hidden ? 'Show photos' : 'Hide photos';
+  memoriesToggle.setAttribute('aria-label', memoriesToggle.title);
+});
