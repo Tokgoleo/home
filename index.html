@@ -11,6 +11,7 @@
     <link rel="stylesheet" type="text/css" href="new.css">
     <script src="publications.js" defer></script>
     <script src="profile.js" defer></script>
+    <script src="image-preview.js" defer></script>
     <script src="balloons.js" defer></script>
     <script type="text/javascript" async
       src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js">
@@ -47,7 +48,7 @@
                 </p>
               </td>
               <td style="padding:2.5%;width:37%;max-width:37%">
-                <a href="images/hanbing.jpeg"><img style="width:100%;max-width:100%;object-fit: cover; border-radius: 50%;" alt="profile photo" src="images/hanbing.jpeg" class="hoverZoomLink"></a>
+                <button type="button" data-preview aria-haspopup="dialog"><img style="width:100%;max-width:100%;object-fit: cover; border-radius: 50%;" alt="profile photo" src="images/hanbing.jpeg" class="hoverZoomLink"></button>
               </td>
             </tr>
           </tbody></table>
@@ -64,7 +65,7 @@
         <section class="publications featured-preprints" data-item-label="preprint" aria-labelledby="preprints-heading" aria-roledescription="carousel" tabindex="0">
           <div class="publication-stage">
             <article class="publication-card">
-              <img class="publication-image" src="images/preprint-lama.png" alt="Token-Level Advertising: paper figure" loading="lazy">
+              <button type="button" data-preview aria-haspopup="dialog"><img class="publication-image" src="images/preprint-lama.png" alt="Token-Level Advertising: paper figure" loading="lazy"></button>
               <div class="publication-copy">
                 <a href="https://arxiv.org/pdf/2608.27382"><span class="papertitle" id="P1">Token-Level Advertising</span></a><br>
                 <strong>Hanbing Liu</strong>, Bowei Zhang, Changyuan Yu, Yinyu Ye, Qi Qi&#8224;<br>
@@ -76,7 +77,7 @@
               </div>
             </article>
             <article class="publication-card">
-              <img class="publication-image" src="images/preprint-contest.png" alt="When Everyone Can Submit: Designing Contests with Transparent Pre-Selection: paper figure" loading="lazy">
+              <button type="button" data-preview aria-haspopup="dialog"><img class="publication-image" src="images/preprint-contest.png" alt="When Everyone Can Submit: Designing Contests with Transparent Pre-Selection: paper figure" loading="lazy"></button>
               <div class="publication-copy">
                 <span id="W1"></span><a href="https://arxiv.org/pdf/2602.11914"><span class="papertitle" id="P2">When Everyone Can Submit:<br> Designing Contests with Transparent Pre-Selection</span></a><br>
                 <strong>Hanbing Liu</strong>, Ningyuan Li, Weian Li, Qi Qi&#8224;, Changyuan Yu<br>
@@ -87,7 +88,7 @@
               </div>
             </article>
             <article class="publication-card">
-              <img class="publication-image" src="images/preprint-budget.png" alt="Towards Budget-Aware Agentic AI: Intention-Based Planning for Costly Tool Use: paper figure" loading="lazy">
+              <button type="button" data-preview aria-haspopup="dialog"><img class="publication-image" src="images/preprint-budget.png" alt="Towards Budget-Aware Agentic AI: Intention-Based Planning for Costly Tool Use: paper figure" loading="lazy"></button>
               <div class="publication-copy">
                 <a href="https://arxiv.org/pdf/2602.11541"><span class="papertitle" id="P3">Towards Budget-Aware Agentic AI:<br> Intention-Based Planning for Costly Tool Use</span></a><br>
                 <strong>Hanbing Liu</strong>, Chunhao Tian, Nan An, Ziyuan Wang, Pinyan Lu, Changyuan Yu, Qi Qi&#8224;<br>
@@ -107,7 +108,7 @@
         <section class="publications" aria-labelledby="publications-heading" aria-roledescription="carousel" tabindex="0">
           <div class="publication-stage">
             <article class="publication-card">
-              <img class="publication-image" src="images/ec-shortlist.png" alt="shortlist" loading="lazy">
+              <button type="button" data-preview aria-haspopup="dialog"><img class="publication-image" src="images/ec-shortlist.png" alt="shortlist" loading="lazy"></button>
               <div class="publication-copy">
                 <a href="https://arxiv.org/abs/2502.09014">
                 <span class="papertitle" id="C1">Less is More: Optimal Contest Design with a Shortlist</span>
@@ -122,7 +123,7 @@
               </div>
             </article>
             <article class="publication-card">
-              <img class="publication-image" src="images/acl-lever.png" alt="LeVer smart contract synthesis and verification framework" loading="lazy">
+              <button type="button" data-preview aria-haspopup="dialog"><img class="publication-image" src="images/acl-lever.png" alt="LeVer smart contract synthesis and verification framework" loading="lazy"></button>
               <div class="publication-copy">
                 <a href="https://aclanthology.org/2026.acl-long.1836.pdf">
                   <span class="papertitle" id="C5">Towards Trustworthy Smart Contract Synthesis:<br> A Multi-Agent Framework with Lean-Based Verification</span>
@@ -138,7 +139,7 @@
               </div>
             </article>
             <article class="publication-card">
-              <img class="publication-image" src="images/acl-text2sql.png" alt="dpo-text2sql" loading="lazy">
+              <button type="button" data-preview aria-haspopup="dialog"><img class="publication-image" src="images/acl-text2sql.png" alt="dpo-text2sql" loading="lazy"></button>
               <div class="publication-copy">
                 <a href="https://arxiv.org/abs/2502.11656">
                 <span class="papertitle" id="C2">Uncovering the Impact of Chain-of-Thought Reasoning for Direct Preference Optimization: Lessons from Text-to-SQL</span>
@@ -159,7 +160,7 @@
               </div>
             </article>
             <article class="publication-card">
-              <img class="publication-image" src="images/sigmod-text2sql.png" alt="CodeS" loading="lazy">
+              <button type="button" data-preview aria-haspopup="dialog"><img class="publication-image" src="images/sigmod-text2sql.png" alt="CodeS" loading="lazy"></button>
               <div class="publication-copy">
                 <a href="https://arxiv.org/abs/2402.16347">
                 <span class="papertitle" id="C3">CodeS: Towards Building Open-source Language Models for Text-to-SQL</span>
@@ -180,7 +181,7 @@
               </div>
             </article>
             <article class="publication-card">
-              <img class="publication-image" src="images/sigmod-chatpipe.png" alt="ChatPipe" loading="lazy">
+              <button type="button" data-preview aria-haspopup="dialog"><img class="publication-image" src="images/sigmod-chatpipe.png" alt="ChatPipe" loading="lazy"></button>
               <div class="publication-copy">
                 <a href="https://arxiv.org/pdf/2304.03540">
                 <span class="papertitle" id="C4">ChatPipe: Orchestrating Data Preparation Program by
@@ -299,5 +300,13 @@
         </td>
       </tr>
     </table>
+    <dialog class="image-preview" aria-label="Image preview">
+      <button type="button" class="preview-close" aria-label="Close preview" autofocus>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 5L19 19M19 5L5 19" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <img alt="">
+    </dialog>
   </body>
 </html>
