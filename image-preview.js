@@ -7,11 +7,58 @@
   let index = -1;
   let start;
 
+  const frame = image.parentElement;
+  const loadingDelay = 150;
+  const visibleImages = new IntersectionObserver(entries => {
+    for (const { target, isIntersecting } of entries) {
+      if (!isIntersecting) continue;
+      visibleImages.unobserve(target);
+      if (target.complete) continue;
+      const container = target.parentElement;
+      const timer = setTimeout(() => {
+        if (!target.complete) container.classList.add('is-loading');
+      }, loadingDelay);
+      const finish = () => {
+        clearTimeout(timer);
+        container.classList.remove('is-loading');
+      };
+      target.addEventListener('load', finish, { once: true });
+      target.addEventListener('error', finish, { once: true });
+    }
+  });
+  document.querySelectorAll('[data-preview] img').forEach(img => visibleImages.observe(img));
+
+  let loadingTimer;
+  function finishPreviewLoad() {
+    clearTimeout(loadingTimer);
+    frame.classList.remove('is-loading', 'show-thumbnail');
+    frame.style.removeProperty('--thumbnail');
+  }
+
+  image.addEventListener('load', finishPreviewLoad);
+  image.addEventListener('error', finishPreviewLoad);
+
   function show(trigger) {
     const thumbnail = trigger.querySelector('img');
+    finishPreviewLoad();
     image.alt = thumbnail.alt;
     image.src = trigger.dataset.preview || thumbnail.currentSrc || thumbnail.src;
     index = photos.indexOf(trigger);
+    // Keep an available thumbnail visible until its full-size replacement arrives.
+    if (!image.complete && thumbnail.complete && thumbnail.naturalWidth) {
+      frame.style.setProperty('--thumbnail', 'url("' + thumbnail.currentSrc + '")');
+      frame.classList.add('show-thumbnail');
+    } else if (!image.complete) {
+      loadingTimer = setTimeout(() => {
+        if (!image.complete && preview.open) frame.classList.add('is-loading');
+      }, loadingDelay);
+    }
+    frame.style.setProperty('--placeholder', trigger.style.getPropertyValue('--placeholder'));
+    const width = thumbnail.getAttribute('width');
+    const height = thumbnail.getAttribute('height');
+    const ratio = width && height ? width + ' / ' + height : getComputedStyle(trigger).aspectRatio;
+    frame.style.setProperty('--ratio', ratio);
+    frame.style.setProperty('--max-width', width ? width + 'px' : '96vw');
     controls.hidden = index < 0;
     counter.textContent = controls.hidden ? '' : `${index + 1} / ${photos.length}`;
   }
@@ -53,7 +100,10 @@
   });
   image.addEventListener('touchcancel', () => { start = null; });
 
-  preview.addEventListener('close', () => image.removeAttribute('src'));
+  preview.addEventListener('close', () => {
+    image.removeAttribute('src');
+    finishPreviewLoad();
+  });
 })();
 
 const memoriesToggle = document.querySelector('.memories-toggle');

@@ -562,3 +562,53 @@ html:has(.image-preview[open]) { overflow: hidden; }
 .photo-controls button:hover { background: #ffffff30; }
 .photo-controls svg { fill: none; stroke: currentColor; stroke-width: 2; }
 .image-preview:has(.photo-controls:not([hidden])) img { touch-action: pan-y pinch-zoom; }
+
+/* Keep the loading overlay inside the thumbnail or preview. */
+:where(button[data-preview]), .preview-frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 6px;
+}
+
+.image-preview img {
+  aspect-ratio: var(--ratio);
+  width: min(var(--max-width), 96vw, (100dvh - 120px) * (var(--ratio)));
+  object-fit: contain;
+}
+
+.preview-frame.show-thumbnail { background: var(--thumbnail) center / contain no-repeat; }
+.preview-frame.show-thumbnail img { opacity: 0; }
+.preview-frame.show-thumbnail::after { transition: none; }
+
+:where(button[data-preview])::after, .preview-frame::after {
+  content: "";
+  position: absolute;
+  inset: -10%;
+  pointer-events: none;
+  background:
+    linear-gradient(110deg, #ffffff24 35%, #ffffff87 50%, #ffffff24 65%) 100% 0 / 300% 100%,
+    var(--placeholder, none) center / cover,
+    #dae4ee;
+  filter: blur(8px);
+  opacity: 0;
+  visibility: hidden;
+}
+
+:where(button[data-preview]).is-loading::after, .preview-frame.is-loading::after {
+  visibility: visible;
+  opacity: 1;
+  transition: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :where(button[data-preview])::after, .preview-frame::after {
+    transition: opacity 380ms ease-out, visibility 380ms;
+  }
+  :where(button[data-preview]).is-loading::after, .preview-frame.is-loading::after {
+    animation: glass-sweep 1.8s ease-in-out infinite;
+  }
+}
+
+@keyframes glass-sweep {
+  to { background-position: 0 0, center, center; }
+}
