@@ -1,6 +1,7 @@
 document.querySelectorAll('.publications').forEach(carousel => {
   const itemLabel = carousel.dataset.itemLabel || 'publication';
   const cards = [...carousel.querySelectorAll('.publication-card')];
+  const descriptions = cards.map(card => setupDescription(card.querySelector('.paper-description')));
   const counter = carousel.querySelector('.publication-counter');
   const controls = carousel.querySelector('.publication-controls');
   const dots = cards.map((card, index) => {
@@ -14,7 +15,10 @@ document.querySelectorAll('.publications').forEach(carousel => {
   let current = 0;
 
   function show(index) {
-    current = (index + cards.length) % cards.length;
+    const next = (index + cards.length) % cards.length;
+    // A hidden slide still contributes to the height of the shared grid.
+    if (next !== current) descriptions[current]?.collapse();
+    current = next;
     cards.forEach((card, i) => {
       const offset = (i - current + cards.length) % cards.length;
       card.classList.toggle('is-active', offset === 0);
@@ -68,3 +72,47 @@ document.querySelectorAll('.publications').forEach(carousel => {
   show(0);
   followHash();
 });
+
+function setupDescription(paragraph) {
+  if (!paragraph) return;
+  const [summary, abstract] = paragraph.children;
+  const toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'abstract-toggle';
+  toggle.setAttribute('aria-controls', abstract.id);
+  paragraph.append('\u00a0', toggle);
+
+  function render(expanded) {
+    summary.hidden = expanded;
+    abstract.hidden = !expanded;
+    toggle.setAttribute('aria-expanded', String(expanded));
+    toggle.setAttribute('aria-label', expanded ? 'Collapse' : 'Expand');
+  }
+
+  let transition;
+  toggle.addEventListener('click', () => {
+    const from = paragraph.offsetHeight;
+    transition?.cancel();
+    const expanding = abstract.hidden;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    render(expanding);
+    if (!expanding && paragraph.getBoundingClientRect().top < 0) {
+      paragraph.scrollIntoView({ block: 'center', behavior: reducedMotion ? 'instant' : 'smooth' });
+    }
+    if (reducedMotion) return;
+
+    const to = paragraph.offsetHeight;
+    transition = paragraph.animate([
+      { overflow: 'clip', height: from + 'px', opacity: 0.55 },
+      { overflow: 'clip', height: to + 'px', opacity: 1 }
+    ], { duration: 360, easing: 'ease-in-out' });
+  });
+
+  render(false);
+  return {
+    collapse() {
+      transition?.cancel();
+      render(false);
+    }
+  };
+}
