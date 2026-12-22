@@ -39,6 +39,28 @@ h2 {
   font-weight: 700;
 }
 
+.profile {
+  display: grid;
+  grid-template-columns: minmax(0, 58fr) minmax(0, 32fr);
+  grid-template-areas: "name portrait" "bio portrait";
+  column-gap: 5.26%;
+  padding: 2.5%;
+}
+
+.profile .name { grid-area: name; }
+.bio { grid-area: bio; }
+.portrait {
+  grid-area: portrait;
+  place-self: center;
+  border-radius: 50%;
+}
+
+.portrait img {
+  width: 100%;
+  height: auto;
+  border-radius: inherit;
+}
+
 .name {
   padding-top: 20px;
   margin: 0;
@@ -226,6 +248,26 @@ h2 {
   }
   .is-enhanced .publication-card { width: 90%; }
   .publication-image { height: 100px; }
+}
+
+@media (orientation: portrait) and (max-width: 600px) {
+  .profile {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "name" "portrait" "bio";
+    padding-inline: 16px;
+  }
+  .portrait {
+    max-width: min(44vw, 180px);
+    margin-top: 14px;
+  }
+  .publication-card {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+    gap: 14px;
+    padding: 14px;
+  }
+  .publication-image { height: min(44vw, 200px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
