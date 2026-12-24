@@ -680,6 +680,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
 .caption-author img { border-radius: 50%; }
 .caption-author strong { font-size: 15px; }
 #caption-text { white-space: pre-line; }
+#caption-text a { font: inherit; }
 
 @media (orientation: portrait) {
   .caption-author { justify-content: center; }

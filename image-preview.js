@@ -40,12 +40,41 @@
   image.addEventListener('load', finishPreviewLoad);
   image.addEventListener('error', finishPreviewLoad);
 
+  const profiles = new Map([
+    ['Zhiyuan Julian Su', 'https://scholar.google.com/citations?user=ze43BoQAAAAJ'],
+    ['Zitian Guo', 'https://ztguo715.github.io/'],
+    ['Hanyang Chen', 'https://jeremy-chy.github.io/'],
+    ['Jing Zhang', 'https://xiaojingzi.github.io/'],
+    ['Zeyao Ma', 'https://github.com/Kaka23333'],
+    ['Qi Qi', 'https://ai.ruc.edu.cn/szdw/zrjs/qq/index.htm'],
+    ['George Dantzig', 'https://mathshistory.st-andrews.ac.uk/Biographies/Dantzig_George/'],
+    ['Wenzhi Gao', 'https://web.stanford.edu/~gwz/'],
+    ['Yinyu Ye', 'https://web.stanford.edu/~yyye/'],
+    ['David Luenberger', 'https://news.stanford.edu/stories/2026/07/david-g-luenberger-longtime-stanford-engineering-professor-who-brought-mathematical-rigor'],
+  ]);
+  const names = [...profiles.keys()].map(name => name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const profilePattern = new RegExp('\\b(' + names.join('|') + ')\\b', 'g');
+
+  function renderCaption(text) {
+    // Keep arrow-key navigation active when the focused link disappears.
+    if (captionText.contains(document.activeElement)) preview.focus({ preventScroll: true });
+    captionText.replaceChildren(...text.split(profilePattern).map(part => {
+      if (!profiles.has(part)) return part;
+      const link = document.createElement('a');
+      link.href = profiles.get(part);
+      link.textContent = part;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      return link;
+    }));
+  }
+
   function show(trigger) {
     const thumbnail = trigger.querySelector('img');
     finishPreviewLoad();
     image.alt = thumbnail.alt;
     // Captions are optional and independent of the accessible image description.
-    captionText.textContent = (trigger.dataset.caption ?? thumbnail.dataset.caption ?? '').trim();
+    renderCaption((trigger.dataset.caption ?? thumbnail.dataset.caption ?? '').trim());
     caption.hidden = !captionText.textContent;
     caption.scrollTop = 0;
     if (caption.hidden) image.removeAttribute('aria-describedby');
