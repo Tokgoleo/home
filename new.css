@@ -386,7 +386,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
 
 .image-preview::backdrop { background: rgb(10 15 24 / 84%); }
 
-.image-preview img {
+.preview-frame img {
   display: block;
   max-width: 96vw;
   max-height: calc(100vh - 120px);
@@ -578,7 +578,7 @@ html:has(.image-preview[open]) { overflow: hidden; }
 }
 .photo-controls button:hover { background: #ffffff30; }
 .photo-controls svg { fill: none; stroke: currentColor; stroke-width: 2; }
-.image-preview:has(.photo-controls:not([hidden])) img { touch-action: pan-y pinch-zoom; }
+.image-preview:has(.photo-controls:not([hidden])) .preview-frame img { touch-action: pan-y pinch-zoom; }
 
 /* Keep the loading overlay inside the thumbnail or preview. */
 :where(button[data-preview]), .preview-frame {
@@ -587,9 +587,10 @@ html:has(.image-preview[open]) { overflow: hidden; }
   border-radius: 6px;
 }
 
-.image-preview img {
+.preview-frame img {
   aspect-ratio: var(--ratio);
-  width: min(var(--max-width), 96vw, (100dvh - 120px) * (var(--ratio)));
+  width: min(var(--max-width), var(--image-space, 96vw),
+             (100dvh - 120px - var(--caption-space, 0px)) * (var(--ratio)));
   object-fit: contain;
 }
 
@@ -628,4 +629,72 @@ html:has(.image-preview[open]) { overflow: hidden; }
 
 @keyframes glass-sweep {
   to { background-position: 0 0, center, center; }
+}
+
+
+.image-preview[open]:has(#preview-caption:not([hidden])) {
+  --caption-width: clamp(160px, 24vw, 288px);
+  --image-space: calc(96vw - var(--caption-width));
+  display: flex;
+  background: white;
+  border-radius: 10px;
+  box-shadow: 0 12px 48px #0003;
+  overflow: hidden;
+}
+
+.image-preview:has(#preview-caption:not([hidden])) :is(.preview-frame, .preview-frame img) {
+  border-radius: 0;
+}
+
+#preview-caption {
+  /* Let the photo set the card height, even for a long caption. */
+  contain: size;
+  box-sizing: border-box;
+  width: var(--caption-width);
+  overflow: auto;
+  overscroll-behavior: contain;
+  overflow-wrap: anywhere;
+  padding: clamp(14px, 2vw, 24px);
+  color: #23272d;
+  font: 15px/1.6 'Lato', Verdana, Helvetica, sans-serif;
+  cursor: text;
+}
+
+#preview-caption:not([hidden]) {
+  display: flex;
+  flex-direction: column;
+}
+
+.caption-content {
+  flex: none;
+  margin-block: auto;
+}
+
+.caption-author {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.caption-author img { border-radius: 50%; }
+.caption-author strong { font-size: 15px; }
+#caption-text { white-space: pre-line; }
+
+@media (orientation: portrait) {
+  .caption-author { justify-content: center; }
+  .caption-content { text-align: center; }
+
+  .image-preview[open]:has(#preview-caption:not([hidden])) {
+    --image-space: 96vw;
+    --caption-space: clamp(130px, 22dvh, 200px);
+    flex-direction: column;
+  }
+
+  #preview-caption {
+    contain: inline-size;
+    width: auto;
+    max-height: var(--caption-space);
+    padding: 14px 18px;
+  }
 }

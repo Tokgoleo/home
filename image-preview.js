@@ -1,6 +1,8 @@
 (() => {
   const preview = document.querySelector('.image-preview');
-  const image = preview.querySelector('img');
+  const image = preview.querySelector('.preview-frame img');
+  const caption = preview.querySelector('#preview-caption');
+  const captionText = caption.querySelector('#caption-text');
   const controls = preview.querySelector('.photo-controls');
   const counter = controls.querySelector('[role="status"]');
   const photos = [...document.querySelectorAll('#memories [data-preview]')];
@@ -42,6 +44,13 @@
     const thumbnail = trigger.querySelector('img');
     finishPreviewLoad();
     image.alt = thumbnail.alt;
+    // Captions are optional and independent of the accessible image description.
+    captionText.textContent = (trigger.dataset.caption ?? thumbnail.dataset.caption ?? '').trim();
+    caption.hidden = !captionText.textContent;
+    caption.scrollTop = 0;
+    if (caption.hidden) image.removeAttribute('aria-describedby');
+    else image.setAttribute('aria-describedby', captionText.id);
+
     image.src = trigger.dataset.preview || thumbnail.currentSrc || thumbnail.src;
     index = photos.indexOf(trigger);
     // Keep an available thumbnail visible until its full-size replacement arrives.
